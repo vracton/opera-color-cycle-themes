@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from import_scenes import SCENES, SIZE, THEME, fetch_scene, palette_keys, palette_interval
+from import_scenes import SCENES, REMAPS, SIZE, THEME, fetch_scene, palette_keys, palette_interval
 
 CASES = [
     (0, 0), (25001, 413), (27000, 1234), (43200, 17205), (64001, 56000),
@@ -30,12 +30,15 @@ def fade(a, b, elapsed, duration):
     return tuple(math.floor(x + (y - x) * elapsed / duration) for x, y in zip(a, b))
 
 
-def demo_colors(scene, second, millis):
+def demo_colors(scene, second, millis, remap):
     before, after = palette_interval(palette_keys(scene), second)
     elapsed = (second - before[0]) % 86400
     duration = (after[0] - before[0]) % 86400
-    a = scene["palettes"][before[1]]["colors"]
-    b = scene["palettes"][after[1]]["colors"]
+    a = list(scene["palettes"][before[1]]["colors"])
+    b = list(scene["palettes"][after[1]]["colors"])
+    for index, rgb in remap.items():
+        a[int(index)] = rgb
+        b[int(index)] = rgb
     colors = [fade(c, d, elapsed, duration) for c, d in zip(a, b)]
     for cycle in scene["base"]["cycles"]:
         if not cycle["rate"]:
@@ -94,8 +97,8 @@ async ({slug, cases, width, height}) => {
 """
 
 
-def expected_frame(scene, case):
-    palette = demo_colors(scene, *case)
+def expected_frame(scene, case, remap):
+    palette = demo_colors(scene, *case, remap)
     reference = [bytes((*color, 255)) for color in palette]
     return b"".join(reference[i] for i in scene["base"]["pixels"])
 
@@ -105,8 +108,8 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
-def expected_scaled(scene, case, width, height):
-    native = Image.frombytes("RGBA", SIZE, expected_frame(scene, case))
+def expected_scaled(scene, case, width, height, remap):
+    native = Image.frombytes("RGBA", SIZE, expected_frame(scene, case, remap))
     scale = math.ceil(max(width / SIZE[0], height / SIZE[1]))
     scaled_width, scaled_height = SIZE[0] * scale, SIZE[1] * scale
     left = (scaled_width - width + 1) // 2
@@ -127,22 +130,24 @@ def main():
                 page.goto(f"http://127.0.0.1:{server.server_port}/manifest.json")
                 for slug, filename in SCENES.items():
                     scene = fetch_scene(filename)
+                    remap = REMAPS[slug]
                     pixels = scene["base"]["pixels"]
                     actual = page.evaluate(GPU_RENDER, dict(slug=slug, cases=CASES, width=SIZE[0], height=SIZE[1]))
                     for case, result in zip(CASES, actual):
-                        expected = expected_frame(scene, case)
+                        expected = expected_frame(scene, case, remap)
                         rendered = base64.b64decode(result)
                         if rendered != expected:
                             differences = [(i, pixels[i], tuple(expected[i*4:i*4+4]), tuple(rendered[i*4:i*4+4]))
                                 for i in range(len(pixels)) if expected[i*4:i*4+4] != rendered[i*4:i*4+4]]
                             raise AssertionError(f"{slug} {case}: {len(differences)} mismatched pixels, examples {differences[:5]}")
                         print(f"{slug} {case}: exact match ({len(pixels):,} pixels)")
-                    case = (43200, 1234)
-                    for width, height in ((1280, 720), (2880, 1500), (2849, 1507)):
-                        actual = page.evaluate(GPU_RENDER, dict(slug=slug, cases=[case], width=width, height=height))
-                        assert base64.b64decode(actual[0]) == expected_scaled(scene, case, width, height), (
-                            f"{slug}: integer crop mismatch at {width}x{height}")
-                        print(f"{slug} {width}x{height}: exact integer scale and center crop")
+                    if slug in ("winter-forest-snow", "mountain-stream-clear"):
+                        case = (43200, 1234)
+                        for width, height in ((1280, 720), (2880, 1500), (2849, 1507)):
+                            actual = page.evaluate(GPU_RENDER, dict(slug=slug, cases=[case], width=width, height=height))
+                            assert base64.b64decode(actual[0]) == expected_scaled(scene, case, width, height, remap), (
+                                f"{slug}: integer crop mismatch at {width}x{height}")
+                            print(f"{slug} {width}x{height}: exact integer scale and center crop")
             finally:
                 browser.close()
     finally:

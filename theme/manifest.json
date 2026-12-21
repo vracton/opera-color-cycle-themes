@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Living Worlds",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Time-synchronized pixel-art worlds for Opera One.",
   "author": "Living Worlds theme project",
   "icons": {
@@ -59,22 +59,22 @@
       "wallpaper": [
         {
           "id": "default",
-          "name": "Winter Forest - Snow",
-          "title": "Winter Forest - Snow",
+          "name": "Winter Forest",
+          "title": "Winter Forest",
           "full_browser": false,
           "dark": {
             "groups": [
               {
                 "layers": [
                   {
-                  "resource": "scenes/winter-forest-snow/index.html",
-                  "type": "live"
+                    "resource": "scenes/winter-forest/index.html",
+                    "type": "live"
                   }
                 ]
               }
             ],
             "preview": {
-              "176x124": "scenes/winter-forest-snow/preview.png"
+              "176x124": "scenes/winter-forest-clear/preview.png"
             },
             "text_color": "#ffffff",
             "text_shadow": "#000000"
@@ -82,16 +82,16 @@
         },
         {
           "id": "mountain-stream-clear",
-          "name": "Mountain Stream - Clear",
-          "title": "Mountain Stream - Clear",
+          "name": "Mountain Stream",
+          "title": "Mountain Stream",
           "full_browser": false,
           "dark": {
             "groups": [
               {
                 "layers": [
                   {
-                  "resource": "scenes/mountain-stream-clear/index.html",
-                  "type": "live"
+                    "resource": "scenes/mountain-stream/index.html",
+                    "type": "live"
                   }
                 ]
               }
@@ -102,11 +102,241 @@
             "text_color": "#ffffff",
             "text_shadow": "#000000"
           }
+        },
+        {
+          "id": "monolith-plains",
+          "name": "Monolith Plains",
+          "title": "Monolith Plains",
+          "full_browser": false,
+          "dark": {
+            "groups": [
+              {
+                "layers": [
+                  {
+                    "resource": "scenes/monolith-plains/index.html",
+                    "type": "live"
+                  }
+                ]
+              }
+            ],
+            "preview": {
+              "176x124": "scenes/monolith-plains-clear/preview.png"
+            },
+            "text_color": "#ffffff",
+            "text_shadow": "#000000"
+          }
+        },
+        {
+          "id": "deep-forest",
+          "name": "Deep Forest",
+          "title": "Deep Forest",
+          "full_browser": false,
+          "dark": {
+            "groups": [
+              {
+                "layers": [
+                  {
+                    "resource": "scenes/deep-forest/index.html",
+                    "type": "live"
+                  }
+                ]
+              }
+            ],
+            "preview": {
+              "176x124": "scenes/deep-forest-clear/preview.png"
+            },
+            "text_color": "#ffffff",
+            "text_shadow": "#000000"
+          }
+        },
+        {
+          "id": "jungle-waterfall",
+          "name": "Jungle Waterfall",
+          "title": "Jungle Waterfall",
+          "full_browser": false,
+          "dark": {
+            "groups": [
+              {
+                "layers": [
+                  {
+                    "resource": "scenes/jungle-waterfall/index.html",
+                    "type": "live"
+                  }
+                ]
+              }
+            ],
+            "preview": {
+              "176x124": "scenes/jungle-waterfall-clear/preview.png"
+            },
+            "text_color": "#ffffff",
+            "text_shadow": "#000000"
+          }
+        },
+        {
+          "id": "crystal-caves",
+          "name": "Crystal Caves",
+          "title": "Crystal Caves",
+          "full_browser": false,
+          "dark": {
+            "groups": [
+              {
+                "layers": [
+                  {
+                    "resource": "scenes/crystal-caves/index.html",
+                    "type": "live"
+                  }
+                ]
+              }
+            ],
+            "preview": {
+              "176x124": "scenes/crystal-caves-clear/preview.png"
+            },
+            "text_color": "#ffffff",
+            "text_shadow": "#000000"
+          }
+        },
+        {
+          "id": "desert",
+          "name": "Desert",
+          "title": "Desert",
+          "full_browser": false,
+          "dark": {
+            "groups": [
+              {
+                "layers": [
+                  {
+                    "resource": "scenes/desert/index.html",
+                    "type": "live"
+                  }
+                ]
+              }
+            ],
+            "preview": {
+              "176x124": "scenes/desert-clear/preview.png"
+            },
+            "text_color": "#ffffff",
+            "text_shadow": "#000000"
+          }
+        },
+        {
+          "id": "aquarius",
+          "name": "Aquarius",
+          "title": "Aquarius",
+          "full_browser": false,
+          "dark": {
+            "groups": [
+              {
+                "layers": [
+                  {
+                    "resource": "scenes/aquarius/index.html",
+                    "type": "live"
+                  }
+                ]
+              }
+            ],
+            "preview": {
+              "176x124": "scenes/aquarius-clear/preview.png"
+            },
+            "text_color": "#ffffff",
+            "text_shadow": "#000000"
+          }
+        },
+        {
+          "id": "seascape",
+          "name": "Seascape",
+          "title": "Seascape",
+          "full_browser": false,
+          "dark": {
+            "groups": [
+              {
+                "layers": [
+                  {
+                    "resource": "scenes/seascape/index.html",
+                    "type": "live"
+                  }
+                ]
+              }
+            ],
+            "preview": {
+              "176x124": "scenes/seascape-clear/preview.png"
+            },
+            "text_color": "#ffffff",
+            "text_shadow": "#000000"
+          }
+        },
+        {
+          "id": "haunted-ruins",
+          "name": "Haunted Ruins",
+          "title": "Haunted Ruins",
+          "full_browser": false,
+          "dark": {
+            "groups": [
+              {
+                "layers": [
+                  {
+                    "resource": "scenes/haunted-ruins/index.html",
+                    "type": "live"
+                  }
+                ]
+              }
+            ],
+            "preview": {
+              "176x124": "scenes/haunted-ruins-early-clear/preview.png"
+            },
+            "text_color": "#ffffff",
+            "text_shadow": "#000000"
+          }
+        },
+        {
+          "id": "mirror-pond",
+          "name": "Mirror Pond",
+          "title": "Mirror Pond",
+          "full_browser": false,
+          "dark": {
+            "groups": [
+              {
+                "layers": [
+                  {
+                    "resource": "scenes/mirror-pond/index.html",
+                    "type": "live"
+                  }
+                ]
+              }
+            ],
+            "preview": {
+              "176x124": "scenes/mirror-pond-clear/preview.png"
+            },
+            "text_color": "#ffffff",
+            "text_shadow": "#000000"
+          }
+        },
+        {
+          "id": "winter-manor",
+          "name": "Winter Manor",
+          "title": "Winter Manor",
+          "full_browser": false,
+          "dark": {
+            "groups": [
+              {
+                "layers": [
+                  {
+                    "resource": "scenes/winter-manor/index.html",
+                    "type": "live"
+                  }
+                ]
+              }
+            ],
+            "preview": {
+              "176x124": "scenes/winter-manor-clear/preview.png"
+            },
+            "text_color": "#ffffff",
+            "text_shadow": "#000000"
+          }
         }
       ]
     },
     "vibe": {
-      "preview": "scenes/winter-forest-snow/preview.png",
+      "preview": "scenes/winter-forest-clear/preview.png",
       "color-picker-palettes": {
         "dark": {
           "accent": "color-picker/accent.png",
@@ -132,7 +362,7 @@
       "saturation_settable": false,
       "transparent_ui": false,
       "wallpaper": {
-        "animated": true,
+        "animated": false,
         "type": "live"
       }
     }

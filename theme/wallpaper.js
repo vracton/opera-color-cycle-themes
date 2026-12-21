@@ -10,9 +10,14 @@ async function load(url) {
 
 async function start() {
     const canvas = document.querySelector("canvas");
+    const catalog = await load(new URL("./catalog.json", import.meta.url)).then(response => response.json());
+    const slug = new URL(".", document.baseURI).pathname.split("/").filter(Boolean).at(-1);
+    const group = catalog.find(entry => entry.slug === slug);
+    if (!group) throw new Error(`Unknown scene group: ${slug}`);
+    const folder = new URL(`./scenes/${group.variants[0].slug}/`, import.meta.url);
     const [scene, pixels, shader, adapter] = await Promise.all([
-        load("scene.json").then(response => response.json()),
-        load("indices.bin").then(response => response.arrayBuffer()),
+        load(new URL("scene.json", folder)).then(response => response.json()),
+        load(new URL("indices.bin", folder)).then(response => response.arrayBuffer()),
         load(new URL("./shaders/live.wgsl", import.meta.url)).then(response => response.text()),
         navigator.gpu?.requestAdapter(),
     ]);
