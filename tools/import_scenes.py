@@ -12,10 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 THEME = ROOT / "theme"
 CACHE = ROOT / ".cache"
 SOURCE = "https://www.effectgames.com/demos/worlds/cache/"
-SCENES = {
-    "winter-forest-snow": "V26SNOW-01January-jansnowscpt.js",
-    "mountain-stream-clear": "V19-02February-febclrscpt.js",
-}
+CATALOG = json.loads((THEME / "catalog.json").read_text(encoding="utf-8"))
+SCENES = {variant["slug"]: variant["source"] for group in CATALOG for variant in group["variants"]}
+REMAPS = {variant["slug"]: group.get("remap", {}) for group in CATALOG for variant in group["variants"]}
 
 SIZE = (640, 480)
 
@@ -55,6 +54,14 @@ def validate_indexed_image(scene):
         if animated & indices:
             raise ValueError(f"Overlapping animation cycles: {cycle}")
         animated.update(indices)
+
+
+def apply_remap(scene, remap):
+    # Living Worlds applies these scene-specific color corrections to every
+    # time-of-day palette during initialization.
+    for palette in scene["palettes"].values():
+        for index, color in remap.items():
+            palette["colors"][int(index)] = color
 
 
 def make_live_scene(scene):
@@ -133,6 +140,7 @@ def main():
     for slug, filename in SCENES.items():
         print(f"Importing {slug}...")
         scene = fetch_scene(filename)
+        apply_remap(scene, REMAPS[slug])
         folder = THEME / "scenes" / slug
         folder.mkdir(parents=True, exist_ok=True)
         validate_indexed_image(scene)

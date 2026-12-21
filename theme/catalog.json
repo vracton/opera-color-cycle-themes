@@ -1,0 +1,210 @@
+[
+  {
+    "slug": "winter-forest",
+    "title": "Winter Forest",
+    "variants": [
+      {
+        "slug": "winter-forest-clear",
+        "title": "Clear",
+        "source": "V26-01January-janclrscpt.js"
+      },
+      {
+        "slug": "winter-forest-snow",
+        "title": "Snow",
+        "source": "V26SNOW-01January-jansnowscpt.js"
+      }
+    ]
+  },
+  {
+    "slug": "mountain-stream",
+    "title": "Mountain Stream",
+    "variants": [
+      {
+        "slug": "mountain-stream-clear",
+        "title": "Clear",
+        "source": "V19-02February-febclrscpt.js"
+      },
+      {
+        "slug": "mountain-stream-cloudy",
+        "title": "Cloudy",
+        "source": "V19-02February-febcldyscpt.js"
+      }
+    ]
+  },
+  {
+    "slug": "monolith-plains",
+    "title": "Monolith Plains",
+    "variants": [
+      {
+        "slug": "monolith-plains-clear",
+        "title": "Clear",
+        "source": "VW3BASIC-03March-MARCLRSCPT.js"
+      }
+    ]
+  },
+  {
+    "slug": "deep-forest",
+    "title": "Deep Forest",
+    "variants": [
+      {
+        "slug": "deep-forest-clear",
+        "title": "Clear",
+        "source": "V30-04April-aprclrscpt.js"
+      },
+      {
+        "slug": "deep-forest-rain",
+        "title": "Rain",
+        "source": "V30RAIN-04April-aprrainscpt.js"
+      }
+    ]
+  },
+  {
+    "slug": "jungle-waterfall",
+    "title": "Jungle Waterfall",
+    "variants": [
+      {
+        "slug": "jungle-waterfall-clear",
+        "title": "Clear",
+        "source": "V08-05May-MAYCLRSCPT.js"
+      },
+      {
+        "slug": "jungle-waterfall-cloudy",
+        "title": "Cloudy",
+        "source": "V08-05May-MAYCLDYSCPT.js"
+      },
+      {
+        "slug": "jungle-waterfall-rain",
+        "title": "Rain",
+        "source": "V08RAIN-05May-MAYRAINSCPT.js"
+      }
+    ]
+  },
+  {
+    "slug": "crystal-caves",
+    "title": "Crystal Caves",
+    "variants": [
+      {
+        "slug": "crystal-caves-clear",
+        "title": "Clear",
+        "source": "V20JOE-06June-jundayscpt.js"
+      }
+    ]
+  },
+  {
+    "slug": "desert",
+    "title": "Desert",
+    "variants": [
+      {
+        "slug": "desert-clear",
+        "title": "Clear",
+        "source": "V25-07July-julyclearscpt.js"
+      },
+      {
+        "slug": "desert-cloudy",
+        "title": "Cloudy",
+        "source": "V25-07July-julycloudyscpt.js"
+      }
+    ]
+  },
+  {
+    "slug": "aquarius",
+    "title": "Aquarius",
+    "remap": {
+      "0": [
+        0,
+        0,
+        0
+      ]
+    },
+    "variants": [
+      {
+        "slug": "aquarius-clear",
+        "title": "Clear",
+        "source": "CORAL-08August-augclrscpt.js"
+      }
+    ]
+  },
+  {
+    "slug": "seascape",
+    "title": "Seascape",
+    "remap": {
+      "252": [
+        11,
+        11,
+        11
+      ]
+    },
+    "variants": [
+      {
+        "slug": "seascape-clear",
+        "title": "Clear",
+        "source": "V29-09September-SEPTCLRCUMSCPT.js"
+      },
+      {
+        "slug": "seascape-cloudy",
+        "title": "Cloudy",
+        "source": "V29-09September-SEPTCLDYSCPT.js"
+      }
+    ]
+  },
+  {
+    "slug": "haunted-ruins",
+    "title": "Haunted Ruins",
+    "remap": {
+      "0": [
+        11,
+        11,
+        11
+      ],
+      "254": [
+        0,
+        0,
+        0
+      ]
+    },
+    "variants": [
+      {
+        "slug": "haunted-ruins-early-clear",
+        "title": "Early October - Clear",
+        "source": "V05AM-10October-octbegclrscpt.js"
+      },
+      {
+        "slug": "haunted-ruins-late-clear",
+        "title": "Late October - Clear",
+        "source": "V05AM-10October-octendclrscpt.js"
+      },
+      {
+        "slug": "haunted-ruins-rain",
+        "title": "Rain",
+        "source": "V05RAIN-10October-octrainscpt.js"
+      }
+    ]
+  },
+  {
+    "slug": "mirror-pond",
+    "title": "Mirror Pond",
+    "variants": [
+      {
+        "slug": "mirror-pond-clear",
+        "title": "Clear",
+        "source": "V16-11November-novclrscpt.js"
+      },
+      {
+        "slug": "mirror-pond-rain",
+        "title": "Rain",
+        "source": "V16RAIN-11November-novrainscpt.js"
+      }
+    ]
+  },
+  {
+    "slug": "winter-manor",
+    "title": "Winter Manor",
+    "variants": [
+      {
+        "slug": "winter-manor-clear",
+        "title": "Clear",
+        "source": "V12BASIC-12December-DECCLRSCPT.js"
+      }
+    ]
+  }
+]
