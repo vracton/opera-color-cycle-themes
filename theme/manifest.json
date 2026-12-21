@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Living Worlds",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Time-synchronized pixel-art worlds for Opera One.",
   "author": "Living Worlds theme project",
   "icons": {
@@ -67,8 +67,8 @@
               {
                 "layers": [
                   {
-                    "resource": "scenes/winter-forest-snow/pipeline.json",
-                    "type": "shader"
+                  "resource": "scenes/winter-forest-snow/index.html",
+                  "type": "live"
                   }
                 ]
               }
@@ -90,8 +90,8 @@
               {
                 "layers": [
                   {
-                    "resource": "scenes/mountain-stream-clear/pipeline.json",
-                    "type": "shader"
+                  "resource": "scenes/mountain-stream-clear/index.html",
+                  "type": "live"
                   }
                 ]
               }
@@ -133,7 +133,7 @@
       "transparent_ui": false,
       "wallpaper": {
         "animated": true,
-        "type": "shader"
+        "type": "live"
       }
     }
   }

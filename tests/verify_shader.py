@@ -1,10 +1,13 @@
-"""Compare the native WGSL renderer against the demo's palette algorithm.
+"""Compare the live WebGPU renderer against the demo's palette algorithm.
 
 Run with Python Playwright and a Chromium browser installed.
 """
 import base64
 import math
 import sys
+import functools
+import threading
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from PIL import Image
@@ -54,66 +57,33 @@ def demo_colors(scene, second, millis):
 
 
 GPU_RENDER = """
-async ({vertex, fragment, images, cases, width, height}) => {
+async ({slug, cases, width, height}) => {
+    const {PaletteAnimator} = await import("/palette.js");
+    const {createRenderer} = await import("/renderer.js");
+    const scene = await fetch(`/scenes/${slug}/scene.json`).then(r=>r.json());
+    const indices = await fetch(`/scenes/${slug}/indices.bin`).then(r=>r.arrayBuffer());
+    const shader = await fetch("/shaders/live.wgsl").then(r=>r.text());
     const adapter = await navigator.gpu.requestAdapter();
     if (!adapter) throw Error("No WebGPU adapter");
     const device = await adapter.requestDevice();
-    const uniform = device.createBuffer({size:64,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST});
-    const clock = device.createBuffer({size:32,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST});
-    const buffer = device.createBuffer({size:width*height*4,usage:GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ});
+    const renderer = await createRenderer(device,"rgba8unorm",scene,new Uint8Array(indices),shader);
+    const animator = new PaletteAnimator(scene);
+    renderer.resize(width,height);
+    const rowBytes = Math.ceil(width*4/256)*256;
+    const buffer = device.createBuffer({size:rowBytes*height,usage:GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ});
     const target = device.createTexture({size:[width,height],format:"rgba8unorm",usage:GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.COPY_SRC});
-    const modules = [vertex,fragment].map(code=>device.createShaderModule({code}));
-    for (const module of modules) {
-        const errors = (await module.getCompilationInfo()).messages.filter(m=>m.type==="error");
-        if (errors.length) throw Error(errors.map(m=>m.message).join("\\n"));
-    }
-    const uniformLayout = device.createBindGroupLayout({entries:[{binding:0,visibility:GPUShaderStage.FRAGMENT,buffer:{type:"uniform"}}]});
-    const textureLayout = device.createBindGroupLayout({entries:[
-        {binding:1,visibility:GPUShaderStage.FRAGMENT,texture:{sampleType:"float"}},
-        {binding:2,visibility:GPUShaderStage.FRAGMENT,sampler:{}}
-    ]});
-    const sampler = device.createSampler({minFilter:"linear",magFilter:"linear"});
-    const uniforms = [uniform,clock].map(buffer=>device.createBindGroup({layout:uniformLayout,entries:[{binding:0,resource:{buffer}}]}));
-    const textureGroups = [];
-    for (const encoded of images) {
-        const data = Uint8Array.from(atob(encoded), c=>c.charCodeAt(0));
-        const image = await createImageBitmap(new Blob([data],{type:"image/png"}));
-        const texture = device.createTexture({size:[image.width,image.height],format:"rgba8unorm",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.COPY_DST|GPUTextureUsage.RENDER_ATTACHMENT});
-        device.queue.copyExternalImageToTexture({source:image},{texture},[image.width,image.height]);
-        textureGroups.push(device.createBindGroup({layout:textureLayout,entries:[
-            {binding:1,resource:texture.createView()},{binding:2,resource:sampler}
-        ]}));
-    }
-    const pipeline = await device.createRenderPipelineAsync({
-        layout:device.createPipelineLayout({bindGroupLayouts:[uniformLayout,textureLayout,textureLayout,uniformLayout]}),
-        vertex:{module:modules[0],entryPoint:"main",buffers:[{arrayStride:8,attributes:[{shaderLocation:0,offset:0,format:"float32x2"}]}]},
-        fragment:{module:modules[1],entryPoint:"main",targets:[{format:"rgba8unorm"}]},
-        primitive:{topology:"triangle-list"}
-    });
-    const vertices = new Float32Array([-1,1,-1,-1,1,1,1,1,-1,-1,1,-1]);
-    const vertexBuffer = device.createBuffer({size:vertices.byteLength,usage:GPUBufferUsage.VERTEX|GPUBufferUsage.COPY_DST});
-    device.queue.writeBuffer(vertexBuffer,0,vertices);
     const results=[];
     for (const [seconds,millis] of cases) {
-        const fields=new Float32Array(16);
-        fields[8]=millis/1000;
-        fields[12]=width;
-        fields[13]=height;
-        device.queue.writeBuffer(uniform,0,fields);
-        device.queue.writeBuffer(clock,0,new Float32Array([2026,11,21,seconds,1]));
         const command=device.createCommandEncoder();
-        const pass=command.beginRenderPass({colorAttachments:[{view:target.createView(),loadOp:"clear",storeOp:"store",clearValue:{r:0,g:0,b:0,a:1}}]});
-        pass.setPipeline(pipeline);
-        pass.setVertexBuffer(0,vertexBuffer);
-        [uniforms[0],...textureGroups,uniforms[1]].forEach((g,i)=>pass.setBindGroup(i,g));
-        pass.draw(6);
-        pass.end();
-        command.copyTextureToBuffer({texture:target},{buffer,bytesPerRow:width*4},[width,height]);
+        renderer.encode(command,target.createView(),animator.frame(seconds,millis));
+        command.copyTextureToBuffer({texture:target},{buffer,bytesPerRow:rowBytes},[width,height]);
         device.queue.submit([command.finish()]);
         await buffer.mapAsync(GPUMapMode.READ);
         const bytes=new Uint8Array(buffer.getMappedRange());
         let binary="";
-        for(let i=0;i<bytes.length;i+=16384)binary+=String.fromCharCode(...bytes.subarray(i,i+16384));
+        for(let y=0;y<height;y++){
+            binary+=String.fromCharCode(...bytes.subarray(y*rowBytes,y*rowBytes+width*4));
+        }
         results.push(btoa(binary));
         buffer.unmap();
     }
@@ -129,40 +99,55 @@ def expected_frame(scene, case):
     return b"".join(reference[i] for i in scene["base"]["pixels"])
 
 
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+
+def expected_scaled(scene, case, width, height):
+    native = Image.frombytes("RGBA", SIZE, expected_frame(scene, case))
+    scale = math.ceil(max(width / SIZE[0], height / SIZE[1]))
+    scaled_width, scaled_height = SIZE[0] * scale, SIZE[1] * scale
+    left = (scaled_width - width + 1) // 2
+    top = (scaled_height - height + 1) // 2
+    return native.resize((scaled_width, scaled_height), Image.Resampling.NEAREST).crop(
+        (left, top, left + width, top + height)).tobytes()
+
+
 def main():
-    vertex = (THEME / "shaders/vertex.wgsl").read_text()
-    fragment = (THEME / "shaders/fragment.wgsl").read_text()
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True, args=["--enable-unsafe-webgpu", "--use-angle=swiftshader"])
-        try:
-            page = browser.new_page()
-            page.goto((THEME / "manifest.json").as_uri())
-            for slug, filename in SCENES.items():
-                scene = fetch_scene(filename)
-                pixels = scene["base"]["pixels"]
-                folder = THEME / "scenes" / slug
-                images = [base64.b64encode((folder / name).read_bytes()).decode() for name in ("indices.png", "palette.png")]
-                actual = page.evaluate(GPU_RENDER, dict(vertex=vertex, fragment=fragment, images=images,
-                    cases=CASES, width=SIZE[0], height=SIZE[1]))
-                for case, result in zip(CASES, actual):
-                    expected = expected_frame(scene, case)
-                    rendered = base64.b64decode(result)
-                    if rendered != expected:
-                        differences = [(i, pixels[i], tuple(expected[i*4:i*4+4]), tuple(rendered[i*4:i*4+4]))
-                            for i in range(len(pixels)) if expected[i*4:i*4+4] != rendered[i*4:i*4+4]]
-                        raise AssertionError(f"{slug} {case}: {len(differences)} mismatched pixels, examples {differences[:5]}")
-                    print(f"{slug} {case}: exact match ({len(pixels):,} pixels)")
-                case = (43200, 1234)
-                actual = page.evaluate(GPU_RENDER, dict(vertex=vertex, fragment=fragment, images=images,
-                    cases=[case], width=1280, height=720))
-                native = Image.frombytes("RGBA", SIZE, expected_frame(scene, case))
-                cropped = native.resize((1280, 960), Image.Resampling.NEAREST).crop((0, 120, 1280, 840))
-                assert base64.b64decode(actual[0]) == cropped.tobytes(), f"{slug}: integer crop mismatch"
-                print(f"{slug} 1280x720: exact 2x scale and center crop")
-        finally:
-            browser.close()
+    handler = functools.partial(QuietHandler, directory=str(THEME))
+    server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True, args=["--enable-unsafe-webgpu", "--use-angle=swiftshader"])
+            try:
+                page = browser.new_page()
+                page.goto(f"http://127.0.0.1:{server.server_port}/manifest.json")
+                for slug, filename in SCENES.items():
+                    scene = fetch_scene(filename)
+                    pixels = scene["base"]["pixels"]
+                    actual = page.evaluate(GPU_RENDER, dict(slug=slug, cases=CASES, width=SIZE[0], height=SIZE[1]))
+                    for case, result in zip(CASES, actual):
+                        expected = expected_frame(scene, case)
+                        rendered = base64.b64decode(result)
+                        if rendered != expected:
+                            differences = [(i, pixels[i], tuple(expected[i*4:i*4+4]), tuple(rendered[i*4:i*4+4]))
+                                for i in range(len(pixels)) if expected[i*4:i*4+4] != rendered[i*4:i*4+4]]
+                            raise AssertionError(f"{slug} {case}: {len(differences)} mismatched pixels, examples {differences[:5]}")
+                        print(f"{slug} {case}: exact match ({len(pixels):,} pixels)")
+                    case = (43200, 1234)
+                    for width, height in ((1280, 720), (2880, 1500), (2849, 1507)):
+                        actual = page.evaluate(GPU_RENDER, dict(slug=slug, cases=[case], width=width, height=height))
+                        assert base64.b64decode(actual[0]) == expected_scaled(scene, case, width, height), (
+                            f"{slug}: integer crop mismatch at {width}x{height}")
+                        print(f"{slug} {width}x{height}: exact integer scale and center crop")
+            finally:
+                browser.close()
+    finally:
+        server.shutdown()
+        server.server_close()
 
 
 if __name__ == "__main__":
     main()
-
