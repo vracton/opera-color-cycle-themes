@@ -17,7 +17,7 @@ export async function createRenderer(device, format, scene, pixels, shaderCode) 
         usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_DST,
     });
     const geometry = device.createBuffer({
-        size: 16,
+        size: 32,
         usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
     });
 
@@ -39,7 +39,9 @@ export async function createRenderer(device, format, scene, pixels, shaderCode) 
 
     return {
         resize(outputWidth, outputHeight, position = 0.5) {
-            const values = cropGeometry(width, height, outputWidth, outputHeight, position);
+            const values = new Int32Array(8);
+            values.set(cropGeometry(width, height, outputWidth, outputHeight, position));
+            values.set([outputWidth, outputHeight], 4);
             device.queue.writeBuffer(geometry, 0, values);
         },
 

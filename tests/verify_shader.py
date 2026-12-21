@@ -1,4 +1,4 @@
-"""Compare the live WebGPU renderer against the demo's palette algorithm.
+"""Compare the live WebGPU renderer against the demo's palette and vignette.
 
 Run with Python Playwright and a Chromium browser installed.
 """
@@ -103,6 +103,40 @@ def expected_frame(scene, case, remap):
     return b"".join(reference[i] for i in scene["base"]["pixels"])
 
 
+@functools.lru_cache(maxsize=16)
+def vignette_masks(width, height, scale, left, top):
+    """Independent reference for the selected settings in the HTML mockup."""
+    bayer = ((0, 8, 2, 10), (12, 4, 14, 6),
+             (3, 11, 1, 9), (15, 7, 13, 5))
+    levels = bytearray(SIZE[0] * SIZE[1])
+    for y in range(SIZE[1]):
+        v = max(0, min(1, ((y + 0.5) * scale - top) / height))
+        for x in range(SIZE[0]):
+            u = max(0, min(1, ((x + 0.5) * scale - left) / width))
+            near_corner = max(0, min(1, 1 - min(u, 1 - u) / 0.30))
+            depth = 0.15 * (1 + 0.56 * 1.85 * near_corner * near_corner)
+            field = max(0, min(1, 1 - v / depth)) ** 2
+            value = field * 6
+            base = math.floor(value)
+            threshold = (bayer[y % 4][x % 4] + 0.5) / 16
+            levels[y * SIZE[0] + x] = base + (value - base > threshold)
+    level_image = Image.frombytes("L", SIZE, bytes(levels))
+    return [
+        level_image.point([255 if value == level else 0 for value in range(256)])
+        for level in range(1, 7)
+    ]
+
+
+def apply_vignette(original, width, height, scale, left, top):
+    shaded = original.copy()
+    for level, mask in enumerate(vignette_masks(width, height, scale, left, top), 1):
+        shade = math.floor(255 * (1 - 0.47 * level / 6) + 0.5)
+        lut = [math.floor(channel * shade / 255 + 0.5) for channel in range(256)]
+        tinted = original.point(lut * 3 + list(range(256)))
+        shaded.paste(tinted, mask=mask)
+    return shaded
+
+
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *_):
         pass
@@ -118,6 +152,7 @@ def expected_scaled(scene, case, width, height, remap, position=0.5):
     else:
         left = math.floor((scaled_width - width) * position + 0.5)
         top = (scaled_height - height + 1) // 2
+    native = apply_vignette(native, width, height, scale, left, top)
     return native.resize((scaled_width, scaled_height), Image.Resampling.NEAREST).crop(
         (left, top, left + width, top + height)).tobytes()
 
@@ -138,7 +173,7 @@ def main():
                     pixels = scene["base"]["pixels"]
                     actual = page.evaluate(GPU_RENDER, dict(slug=slug, cases=CASES, width=SIZE[0], height=SIZE[1]))
                     for case, result in zip(CASES, actual):
-                        expected = expected_frame(scene, case, remap)
+                        expected = expected_scaled(scene, case, *SIZE, remap)
                         rendered = base64.b64decode(result)
                         if rendered != expected:
                             differences = [(i, pixels[i], tuple(expected[i*4:i*4+4]), tuple(rendered[i*4:i*4+4]))

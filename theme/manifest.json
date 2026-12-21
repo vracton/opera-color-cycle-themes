@@ -61,7 +61,7 @@
           "id": "default",
           "name": "Winter Forest - Clear",
           "title": "Winter Forest - Clear",
-          "full_browser": false,
+          "full_browser": true,
           "dark": {
             "groups": [
               {
@@ -84,7 +84,7 @@
           "id": "winter-forest-snow",
           "name": "Winter Forest - Snow",
           "title": "Winter Forest - Snow",
-          "full_browser": false,
+          "full_browser": true,
           "dark": {
             "groups": [
               {
@@ -107,7 +107,7 @@
           "id": "mountain-stream-clear",
           "name": "Mountain Stream - Clear",
           "title": "Mountain Stream - Clear",
-          "full_browser": false,
+          "full_browser": true,
           "dark": {
             "groups": [
               {
@@ -130,7 +130,7 @@
           "id": "mountain-stream-cloudy",
           "name": "Mountain Stream - Cloudy",
           "title": "Mountain Stream - Cloudy",
-          "full_browser": false,
+          "full_browser": true,
           "dark": {
             "groups": [
               {
@@ -153,7 +153,7 @@
           "id": "monolith-plains",
           "name": "Monolith Plains",
           "title": "Monolith Plains",
-          "full_browser": false,
+          "full_browser": true,
           "dark": {
             "groups": [
               {
@@ -176,7 +176,7 @@
           "id": "deep-forest",
           "name": "Deep Forest - Clear",
           "title": "Deep Forest - Clear",
-          "full_browser": false,
+          "full_browser": true,
           "dark": {
             "groups": [
               {
@@ -199,7 +199,7 @@
           "id": "deep-forest-rain",
           "name": "Deep Forest - Rain",
           "title": "Deep Forest - Rain",
-          "full_browser": false,
+          "full_browser": true,
           "dark": {
             "groups": [
               {
@@ -222,7 +222,7 @@
           "id": "jungle-waterfall",
           "name": "Jungle Waterfall - Clear",
           "title": "Jungle Waterfall - Clear",
-          "full_browser": false,
+          "full_browser": true,
           "dark": {
             "groups": [
               {
@@ -245,7 +245,7 @@
           "id": "jungle-waterfall-cloudy",
           "name": "Jungle Waterfall - Cloudy",
           "title": "Jungle Waterfall - Cloudy",
-          "full_browser": false,
+          "full_browser": true,
           "dark": {
             "groups": [
               {
@@ -268,7 +268,7 @@
           "id": "jungle-waterfall-rain",
           "name": "Jungle Waterfall - Rain",
           "title": "Jungle Waterfall - Rain",
-          "full_browser": false,
+          "full_browser": true,
           "dark": {
             "groups": [
               {
@@ -291,7 +291,7 @@
           "id": "crystal-caves",
           "name": "Crystal Caves",
           "title": "Crystal Caves",
-          "full_browser": false,
+          "full_browser": true,
           "dark": {
             "groups": [
               {
@@ -314,7 +314,7 @@
           "id": "desert",
           "name": "Desert - Clear",
           "title": "Desert - Clear",
-          "full_browser": false,
+          "full_browser": true,
           "dark": {
             "groups": [
               {
@@ -337,7 +337,7 @@
           "id": "desert-cloudy",
           "name": "Desert - Cloudy",
           "title": "Desert - Cloudy",
-          "full_browser": false,
+          "full_browser": true,
           "dark": {
             "groups": [
               {
@@ -360,7 +360,7 @@
           "id": "aquarius",
           "name": "Aquarius",
           "title": "Aquarius",
-          "full_browser": false,
+          "full_browser": true,
           "dark": {
             "groups": [
               {
@@ -383,7 +383,7 @@
           "id": "seascape",
           "name": "Seascape - Clear",
           "title": "Seascape - Clear",
-          "full_browser": false,
+          "full_browser": true,
           "dark": {
             "groups": [
               {
@@ -406,7 +406,7 @@
           "id": "seascape-cloudy",
           "name": "Seascape - Cloudy",
           "title": "Seascape - Cloudy",
-          "full_browser": false,
+          "full_browser": true,
           "dark": {
             "groups": [
               {
@@ -429,7 +429,7 @@
           "id": "haunted-ruins",
           "name": "Haunted Ruins - Early October - Clear",
           "title": "Haunted Ruins - Early October - Clear",
-          "full_browser": false,
+          "full_browser": true,
           "dark": {
             "groups": [
               {
@@ -452,7 +452,7 @@
           "id": "haunted-ruins-late-clear",
           "name": "Haunted Ruins - Late October - Clear",
           "title": "Haunted Ruins - Late October - Clear",
-          "full_browser": false,
+          "full_browser": true,
           "dark": {
             "groups": [
               {
@@ -475,7 +475,7 @@
           "id": "haunted-ruins-rain",
           "name": "Haunted Ruins - Rain",
           "title": "Haunted Ruins - Rain",
-          "full_browser": false,
+          "full_browser": true,
           "dark": {
             "groups": [
               {
@@ -498,7 +498,7 @@
           "id": "mirror-pond",
           "name": "Mirror Pond - Clear",
           "title": "Mirror Pond - Clear",
-          "full_browser": false,
+          "full_browser": true,
           "dark": {
             "groups": [
               {
@@ -521,7 +521,7 @@
           "id": "mirror-pond-rain",
           "name": "Mirror Pond - Rain",
           "title": "Mirror Pond - Rain",
-          "full_browser": false,
+          "full_browser": true,
           "dark": {
             "groups": [
               {
@@ -544,7 +544,7 @@
           "id": "winter-manor",
           "name": "Winter Manor",
           "title": "Winter Manor",
-          "full_browser": false,
+          "full_browser": true,
           "dark": {
             "groups": [
               {
@@ -590,7 +590,6 @@
         ]
       },
       "saturation_settable": true,
-      "transparent_ui": false,
       "wallpaper": {
         "animated": false,
         "type": "live"
