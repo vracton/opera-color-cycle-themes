@@ -20,6 +20,7 @@ from import_scenes import SCENES, SIZE, THEME, fetch_scene, palette_keys, palett
 CASES = [
     (0, 0), (25001, 413), (27000, 1234), (43200, 17205), (64001, 56000),
     (86399, 1234567), (43200, 80), (25001, 31000), (27000, 53200),
+    (43200, 86431000),
 ]
 
 
