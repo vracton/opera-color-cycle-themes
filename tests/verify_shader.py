@@ -61,7 +61,7 @@ def demo_colors(scene, second, millis, remap):
 
 
 GPU_RENDER = """
-async ({slug, cases, width, height}) => {
+async ({slug, cases, width, height, position = 0.5}) => {
     const {PaletteAnimator} = await import("/palette.js");
     const {createRenderer} = await import("/renderer.js");
     const scene = await fetch(`/scenes/${slug}/scene.json`).then(r=>r.json());
@@ -72,7 +72,7 @@ async ({slug, cases, width, height}) => {
     const device = await adapter.requestDevice();
     const renderer = await createRenderer(device,"rgba8unorm",scene,new Uint8Array(indices),shader);
     const animator = new PaletteAnimator(scene);
-    renderer.resize(width,height);
+    renderer.resize(width,height,position);
     const rowBytes = Math.ceil(width*4/256)*256;
     const buffer = device.createBuffer({size:rowBytes*height,usage:GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ});
     const target = device.createTexture({size:[width,height],format:"rgba8unorm",usage:GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.COPY_SRC});
@@ -108,12 +108,16 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
-def expected_scaled(scene, case, width, height, remap):
+def expected_scaled(scene, case, width, height, remap, position=0.5):
     native = Image.frombytes("RGBA", SIZE, expected_frame(scene, case, remap))
     scale = math.ceil(max(width / SIZE[0], height / SIZE[1]))
     scaled_width, scaled_height = SIZE[0] * scale, SIZE[1] * scale
-    left = (scaled_width - width + 1) // 2
-    top = (scaled_height - height + 1) // 2
+    if width * SIZE[1] > height * SIZE[0]:
+        left = (scaled_width - width + 1) // 2
+        top = math.floor((scaled_height - height) * position + 0.5)
+    else:
+        left = math.floor((scaled_width - width) * position + 0.5)
+        top = (scaled_height - height + 1) // 2
     return native.resize((scaled_width, scaled_height), Image.Resampling.NEAREST).crop(
         (left, top, left + width, top + height)).tobytes()
 
@@ -148,6 +152,17 @@ def main():
                             assert base64.b64decode(actual[0]) == expected_scaled(scene, case, width, height, remap), (
                                 f"{slug}: integer crop mismatch at {width}x{height}")
                             print(f"{slug} {width}x{height}: exact integer scale and center crop")
+                    if slug == "winter-forest-snow":
+                        case = (43200, 1234)
+                        for width, height, position in ((1280, 720, 0), (1280, 720, 1),
+                                                        (720, 1280, 0), (720, 1280, 1),
+                                                        (2849, 1507, 0.75)):
+                            actual = page.evaluate(GPU_RENDER, dict(slug=slug, cases=[case], width=width,
+                                                                   height=height, position=position))
+                            expected = expected_scaled(scene, case, width, height, remap, position)
+                            assert base64.b64decode(actual[0]) == expected, (
+                                f"{slug}: integer crop mismatch at {width}x{height}, position {position}")
+                            print(f"{slug} {width}x{height}, position {position}: exact integer pan")
             finally:
                 browser.close()
     finally:

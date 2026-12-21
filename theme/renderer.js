@@ -1,3 +1,5 @@
+import { cropGeometry } from "./crop.js";
+
 /** Full-resolution WebGPU renderer. The palette is just 1 KiB per frame. */
 export async function createRenderer(device, format, scene, pixels, shaderCode) {
     const { width, height } = scene;
@@ -36,11 +38,9 @@ export async function createRenderer(device, format, scene, pixels, shaderCode) 
     });
 
     return {
-        resize(outputWidth, outputHeight) {
-            const scale = Math.max(1, Math.ceil(Math.max(outputWidth / width, outputHeight / height)));
-            const x = Math.floor((outputWidth - width * scale) / 2);
-            const y = Math.floor((outputHeight - height * scale) / 2);
-            device.queue.writeBuffer(geometry, 0, new Int32Array([scale, x, y, 0]));
+        resize(outputWidth, outputHeight, position = 0.5) {
+            const values = cropGeometry(width, height, outputWidth, outputHeight, position);
+            device.queue.writeBuffer(geometry, 0, values);
         },
 
         encode(encoder, view, palette) {

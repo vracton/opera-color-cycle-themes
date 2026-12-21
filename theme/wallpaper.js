@@ -1,6 +1,7 @@
 import { PaletteAnimator } from "./palette.js";
 import { createRenderer } from "./renderer.js";
 import { FrameRate, watchPower } from "./frame-rate.js";
+import { readCropPosition } from "./crop.js";
 
 async function load(url) {
     const response = await fetch(url);
@@ -25,6 +26,7 @@ async function start() {
     const renderer = await createRenderer(device, format, scene, new Uint8Array(pixels), shader);
     const animator = new PaletteAnimator(scene);
     let initialized = false;
+    let cropPosition = readCropPosition();
     const startTime = performance.now();
 
     function resize(width, height) {
@@ -32,7 +34,7 @@ async function start() {
         if (canvas.width === width && canvas.height === height && initialized) return;
         canvas.width = width;
         canvas.height = height;
-        renderer.resize(width, height);
+        renderer.resize(width, height, cropPosition);
         initialized = true;
         drawFrame(performance.now());
     }
@@ -67,6 +69,34 @@ async function start() {
         if (initialized && frameRate.shouldRender(now)) drawFrame(now);
     }
 
+    // Opera's native theme preview may suspend animation frames. Poll only
+    // while visible and draw once when the crop changes, even in the preview.
+    let cropTimer = null;
+
+    function pollCrop() {
+        const position = readCropPosition();
+        if (position === cropPosition) return;
+        cropPosition = position;
+        if (initialized) {
+            renderer.resize(canvas.width, canvas.height, cropPosition);
+            drawFrame(performance.now());
+        }
+    }
+
+    function updateCropPolling() {
+        if (document.visibilityState === "visible") {
+            if (cropTimer === null) {
+                pollCrop();
+                cropTimer = setInterval(pollCrop, 125);
+            }
+        } else if (cropTimer !== null) {
+            clearInterval(cropTimer);
+            cropTimer = null;
+        }
+    }
+
+    updateCropPolling();
+    document.addEventListener("visibilitychange", updateCropPolling);
     requestAnimationFrame(frame);
 }
 

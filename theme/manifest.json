@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Living Worlds",
   "version": "0.5.0",
-  "description": "Time-synchronized pixel-art worlds for Opera One.",
+  "description": "Time-synchronized pixel-art worlds for Opera One. Use the Color slider to move the crop along the longer cropped axis.",
   "author": "Living Worlds theme project",
   "icons": {
     "218": "icon.png"
@@ -49,9 +49,9 @@
               "s": 22
             },
             "background": {
-              "h": 204,
-              "l": 10,
-              "s": 28
+              "h": 205.94405074162933,
+              "s": 35.98477903757486,
+              "l": 7.839762056834626
             }
           }
         }
@@ -582,9 +582,9 @@
               "s": 22
             },
             "background": {
-              "h": 204,
-              "l": 10,
-              "s": 28
+              "h": 205.94405074162933,
+              "s": 35.98477903757486,
+              "l": 7.839762056834626
             }
           }
         ]
@@ -597,9 +597,9 @@
       },
       "saturation_range": {
         "dark": {
-          "h": 0,
-          "s": 0,
-          "l": 20
+          "h": 0.4243214209667485,
+          "s": -11.576086281913156,
+          "l": 4.3706563856792835
         }
       }
     }
