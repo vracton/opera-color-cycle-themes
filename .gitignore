@@ -1,6 +1,8 @@
 /.cache/
 /theme/scenes/**/indices.png
 /theme/scenes/**/palette.png
+/theme/scenes/**/indices.bin
+/theme/scenes/**/scene.json
 /theme/scenes/**/preview.png
 /theme/icon.png
 /theme/color-picker/

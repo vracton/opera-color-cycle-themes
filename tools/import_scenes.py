@@ -75,6 +75,23 @@ def make_index_texture(scene):
     return image
 
 
+def make_live_scene(scene):
+    """Pack the original palette keyframes and animation ranges for the live layer."""
+    base = scene["base"]
+    keys = palette_keys(scene)
+    palettes = {
+        name: [channel for color in scene["palettes"][name]["colors"] for channel in color]
+        for _, name in keys
+    }
+    return {
+        "width": base["width"],
+        "height": base["height"],
+        "timeline": keys,
+        "palettes": palettes,
+        "cycles": [cycle for cycle in base["cycles"] if cycle["rate"]],
+    }
+
+
 def palette_keys(scene):
     keys = sorted((int(second), name) for second, name in scene["timeline"].items())
     if not keys or any(second % TICK or not 0 <= second < 86400 for second, _ in keys):
@@ -190,6 +207,8 @@ def main():
         folder.mkdir(parents=True, exist_ok=True)
         make_index_texture(scene).save(folder / "indices.png", optimize=True)
         make_palette_texture(scene, rounding).save(folder / "palette.png", optimize=True)
+        (folder / "indices.bin").write_bytes(bytes(scene["base"]["pixels"]))
+        (folder / "scene.json").write_text(json.dumps(make_live_scene(scene), separators=(",", ":")), encoding="utf-8")
         make_preview(scene).save(folder / "preview.png", optimize=True)
     make_theme_assets()
     print("Local theme textures are ready.")
