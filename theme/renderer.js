@@ -6,11 +6,8 @@ export async function createRenderer(device, format, scene, pixels, shaderCode) 
         format: "r8uint",
         usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_DST,
     });
-    function setIndices(pixels) {
-        device.queue.writeTexture({ texture: indexTexture }, pixels,
-            { bytesPerRow: width }, [width, height]);
-    }
-    setIndices(pixels);
+    device.queue.writeTexture({ texture: indexTexture }, pixels,
+        { bytesPerRow: width }, [width, height]);
 
     const paletteTexture = device.createTexture({
         size: [256, 1],
@@ -39,7 +36,6 @@ export async function createRenderer(device, format, scene, pixels, shaderCode) 
     });
 
     return {
-        setIndices,
         resize(outputWidth, outputHeight) {
             const scale = Math.max(1, Math.ceil(Math.max(outputWidth / width, outputHeight / height)));
             const x = Math.floor((outputWidth - width * scale) / 2);

@@ -1,6 +1,6 @@
 # Living Worlds for Opera One
 
-A native live-layer theme with all 22 of Mark Ferrari's Living Worlds scene variants grouped into 12 wallpapers. Its WebGPU canvas is embedded inside Opera's existing start page.
+A native live-layer theme with all 22 of Mark Ferrari's Living Worlds scene variants available as separate wallpapers. Its WebGPU canvas is embedded inside Opera's existing start page.
 
 ## Installation
 
@@ -9,18 +9,10 @@ The scene assets have already been generated in the local checkout.
 1. Open `opera://extensions` and enable Developer mode.
 2. Click **Load unpacked** and select this repository's `theme` folder.
 3. Open `opera://themes` and select **Living Worlds**.
-4. Choose a scene under **Wallpaper** and use the **Color** slider to select its weather. Select **Set Theme**.
+4. Choose a scene and weather under **Wallpaper**. Select **Set Theme**.
 5. Open a new tab to see the wallpaper on Opera's native Speed Dial.
 
-For an existing installation, load the unpacked folder again to update to version 0.4.0, then reselect Living Worlds. Return to the theme editor to switch scenes and weather. The theme provides a dark browser theme.
-
-## Weather selection
-
-The native **Color** slider selects the weather within the chosen wallpaper. Two variants split at 50%, and three variants split at one-third and two-thirds. Opera One 142 moves this slider in 3% steps, so the first available ticks after the boundaries are 51%, 36% and 69%. The slider also changes the browser background shade, from 10% to 30% lightness. The accent stays constant.
-
-Jungle Waterfall progresses from Clear to Cloudy to Rain, and Haunted Ruins from Early October Clear to Late October Clear to Rain. A wallpaper with one variant uses the same scene throughout the slider.
-
-The wallpaper reads Opera's background-color CSS environment variable and decodes the slider position. Selection works in the native preview and uses the browser's saved theme configuration. No separate extension is required.
+For an existing installation, load the unpacked folder again to update to version 0.5.0, then reselect Living Worlds. Return to the theme editor to switch scenes and weather. The theme provides a dark browser theme.
 
 ## Build from a fresh checkout
 
@@ -38,7 +30,7 @@ The importer reads the original [Living Worlds demo](https://www.effectgames.com
 - JavaScript calculates the original 256-color palette once per frame, using the local clock and a monotonic animation timer. Lighting interpolation is cached per second, and the original double-precision cycling math is preserved.
 - WebGPU uploads the indexed source image once and a 1 KiB palette texture per frame. The full-screen shader uses two direct texel loads per output pixel and integer cover scaling with centered cropping.
 - The live canvas sizes its backing texture to the physical size of the wallpaper, avoiding the resolution cap of Opera's native shader layer. It targets up to 120 FPS on AC power and 30 FPS on battery.
-- Opera throttles background rendering. Weather is checked at most eight times per second in visible scenes with multiple variants. The theme preview can update the selected variant while animation frames are suspended.
+- Opera throttles background rendering.
 
 ## Verification
 

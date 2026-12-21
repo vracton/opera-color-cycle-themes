@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Living Worlds",
-  "version": "0.4.0",
-  "description": "Time-synchronized pixel-art worlds for Opera One. Use the Color slider to choose weather: clear on the left, alternate weather toward the right.",
+  "version": "0.5.0",
+  "description": "Time-synchronized pixel-art worlds for Opera One.",
   "author": "Living Worlds theme project",
   "icons": {
     "218": "icon.png"
@@ -59,15 +59,15 @@
       "wallpaper": [
         {
           "id": "default",
-          "name": "Winter Forest",
-          "title": "Winter Forest",
+          "name": "Winter Forest - Clear",
+          "title": "Winter Forest - Clear",
           "full_browser": false,
           "dark": {
             "groups": [
               {
                 "layers": [
                   {
-                    "resource": "scenes/winter-forest/index.html",
+                    "resource": "scenes/winter-forest-clear/index.html",
                     "type": "live"
                   }
                 ]
@@ -81,16 +81,39 @@
           }
         },
         {
-          "id": "mountain-stream-clear",
-          "name": "Mountain Stream",
-          "title": "Mountain Stream",
+          "id": "winter-forest-snow",
+          "name": "Winter Forest - Snow",
+          "title": "Winter Forest - Snow",
           "full_browser": false,
           "dark": {
             "groups": [
               {
                 "layers": [
                   {
-                    "resource": "scenes/mountain-stream/index.html",
+                    "resource": "scenes/winter-forest-snow/index.html",
+                    "type": "live"
+                  }
+                ]
+              }
+            ],
+            "preview": {
+              "176x124": "scenes/winter-forest-snow/preview.png"
+            },
+            "text_color": "#ffffff",
+            "text_shadow": "#000000"
+          }
+        },
+        {
+          "id": "mountain-stream-clear",
+          "name": "Mountain Stream - Clear",
+          "title": "Mountain Stream - Clear",
+          "full_browser": false,
+          "dark": {
+            "groups": [
+              {
+                "layers": [
+                  {
+                    "resource": "scenes/mountain-stream-clear/index.html",
                     "type": "live"
                   }
                 ]
@@ -98,6 +121,29 @@
             ],
             "preview": {
               "176x124": "scenes/mountain-stream-clear/preview.png"
+            },
+            "text_color": "#ffffff",
+            "text_shadow": "#000000"
+          }
+        },
+        {
+          "id": "mountain-stream-cloudy",
+          "name": "Mountain Stream - Cloudy",
+          "title": "Mountain Stream - Cloudy",
+          "full_browser": false,
+          "dark": {
+            "groups": [
+              {
+                "layers": [
+                  {
+                    "resource": "scenes/mountain-stream-cloudy/index.html",
+                    "type": "live"
+                  }
+                ]
+              }
+            ],
+            "preview": {
+              "176x124": "scenes/mountain-stream-cloudy/preview.png"
             },
             "text_color": "#ffffff",
             "text_shadow": "#000000"
@@ -113,7 +159,7 @@
               {
                 "layers": [
                   {
-                    "resource": "scenes/monolith-plains/index.html",
+                    "resource": "scenes/monolith-plains-clear/index.html",
                     "type": "live"
                   }
                 ]
@@ -128,15 +174,15 @@
         },
         {
           "id": "deep-forest",
-          "name": "Deep Forest",
-          "title": "Deep Forest",
+          "name": "Deep Forest - Clear",
+          "title": "Deep Forest - Clear",
           "full_browser": false,
           "dark": {
             "groups": [
               {
                 "layers": [
                   {
-                    "resource": "scenes/deep-forest/index.html",
+                    "resource": "scenes/deep-forest-clear/index.html",
                     "type": "live"
                   }
                 ]
@@ -150,16 +196,39 @@
           }
         },
         {
-          "id": "jungle-waterfall",
-          "name": "Jungle Waterfall",
-          "title": "Jungle Waterfall",
+          "id": "deep-forest-rain",
+          "name": "Deep Forest - Rain",
+          "title": "Deep Forest - Rain",
           "full_browser": false,
           "dark": {
             "groups": [
               {
                 "layers": [
                   {
-                    "resource": "scenes/jungle-waterfall/index.html",
+                    "resource": "scenes/deep-forest-rain/index.html",
+                    "type": "live"
+                  }
+                ]
+              }
+            ],
+            "preview": {
+              "176x124": "scenes/deep-forest-rain/preview.png"
+            },
+            "text_color": "#ffffff",
+            "text_shadow": "#000000"
+          }
+        },
+        {
+          "id": "jungle-waterfall",
+          "name": "Jungle Waterfall - Clear",
+          "title": "Jungle Waterfall - Clear",
+          "full_browser": false,
+          "dark": {
+            "groups": [
+              {
+                "layers": [
+                  {
+                    "resource": "scenes/jungle-waterfall-clear/index.html",
                     "type": "live"
                   }
                 ]
@@ -167,6 +236,52 @@
             ],
             "preview": {
               "176x124": "scenes/jungle-waterfall-clear/preview.png"
+            },
+            "text_color": "#ffffff",
+            "text_shadow": "#000000"
+          }
+        },
+        {
+          "id": "jungle-waterfall-cloudy",
+          "name": "Jungle Waterfall - Cloudy",
+          "title": "Jungle Waterfall - Cloudy",
+          "full_browser": false,
+          "dark": {
+            "groups": [
+              {
+                "layers": [
+                  {
+                    "resource": "scenes/jungle-waterfall-cloudy/index.html",
+                    "type": "live"
+                  }
+                ]
+              }
+            ],
+            "preview": {
+              "176x124": "scenes/jungle-waterfall-cloudy/preview.png"
+            },
+            "text_color": "#ffffff",
+            "text_shadow": "#000000"
+          }
+        },
+        {
+          "id": "jungle-waterfall-rain",
+          "name": "Jungle Waterfall - Rain",
+          "title": "Jungle Waterfall - Rain",
+          "full_browser": false,
+          "dark": {
+            "groups": [
+              {
+                "layers": [
+                  {
+                    "resource": "scenes/jungle-waterfall-rain/index.html",
+                    "type": "live"
+                  }
+                ]
+              }
+            ],
+            "preview": {
+              "176x124": "scenes/jungle-waterfall-rain/preview.png"
             },
             "text_color": "#ffffff",
             "text_shadow": "#000000"
@@ -182,7 +297,7 @@
               {
                 "layers": [
                   {
-                    "resource": "scenes/crystal-caves/index.html",
+                    "resource": "scenes/crystal-caves-clear/index.html",
                     "type": "live"
                   }
                 ]
@@ -197,15 +312,15 @@
         },
         {
           "id": "desert",
-          "name": "Desert",
-          "title": "Desert",
+          "name": "Desert - Clear",
+          "title": "Desert - Clear",
           "full_browser": false,
           "dark": {
             "groups": [
               {
                 "layers": [
                   {
-                    "resource": "scenes/desert/index.html",
+                    "resource": "scenes/desert-clear/index.html",
                     "type": "live"
                   }
                 ]
@@ -213,6 +328,29 @@
             ],
             "preview": {
               "176x124": "scenes/desert-clear/preview.png"
+            },
+            "text_color": "#ffffff",
+            "text_shadow": "#000000"
+          }
+        },
+        {
+          "id": "desert-cloudy",
+          "name": "Desert - Cloudy",
+          "title": "Desert - Cloudy",
+          "full_browser": false,
+          "dark": {
+            "groups": [
+              {
+                "layers": [
+                  {
+                    "resource": "scenes/desert-cloudy/index.html",
+                    "type": "live"
+                  }
+                ]
+              }
+            ],
+            "preview": {
+              "176x124": "scenes/desert-cloudy/preview.png"
             },
             "text_color": "#ffffff",
             "text_shadow": "#000000"
@@ -228,7 +366,7 @@
               {
                 "layers": [
                   {
-                    "resource": "scenes/aquarius/index.html",
+                    "resource": "scenes/aquarius-clear/index.html",
                     "type": "live"
                   }
                 ]
@@ -243,15 +381,15 @@
         },
         {
           "id": "seascape",
-          "name": "Seascape",
-          "title": "Seascape",
+          "name": "Seascape - Clear",
+          "title": "Seascape - Clear",
           "full_browser": false,
           "dark": {
             "groups": [
               {
                 "layers": [
                   {
-                    "resource": "scenes/seascape/index.html",
+                    "resource": "scenes/seascape-clear/index.html",
                     "type": "live"
                   }
                 ]
@@ -265,16 +403,39 @@
           }
         },
         {
-          "id": "haunted-ruins",
-          "name": "Haunted Ruins",
-          "title": "Haunted Ruins",
+          "id": "seascape-cloudy",
+          "name": "Seascape - Cloudy",
+          "title": "Seascape - Cloudy",
           "full_browser": false,
           "dark": {
             "groups": [
               {
                 "layers": [
                   {
-                    "resource": "scenes/haunted-ruins/index.html",
+                    "resource": "scenes/seascape-cloudy/index.html",
+                    "type": "live"
+                  }
+                ]
+              }
+            ],
+            "preview": {
+              "176x124": "scenes/seascape-cloudy/preview.png"
+            },
+            "text_color": "#ffffff",
+            "text_shadow": "#000000"
+          }
+        },
+        {
+          "id": "haunted-ruins",
+          "name": "Haunted Ruins - Early October - Clear",
+          "title": "Haunted Ruins - Early October - Clear",
+          "full_browser": false,
+          "dark": {
+            "groups": [
+              {
+                "layers": [
+                  {
+                    "resource": "scenes/haunted-ruins-early-clear/index.html",
                     "type": "live"
                   }
                 ]
@@ -288,16 +449,62 @@
           }
         },
         {
-          "id": "mirror-pond",
-          "name": "Mirror Pond",
-          "title": "Mirror Pond",
+          "id": "haunted-ruins-late-clear",
+          "name": "Haunted Ruins - Late October - Clear",
+          "title": "Haunted Ruins - Late October - Clear",
           "full_browser": false,
           "dark": {
             "groups": [
               {
                 "layers": [
                   {
-                    "resource": "scenes/mirror-pond/index.html",
+                    "resource": "scenes/haunted-ruins-late-clear/index.html",
+                    "type": "live"
+                  }
+                ]
+              }
+            ],
+            "preview": {
+              "176x124": "scenes/haunted-ruins-late-clear/preview.png"
+            },
+            "text_color": "#ffffff",
+            "text_shadow": "#000000"
+          }
+        },
+        {
+          "id": "haunted-ruins-rain",
+          "name": "Haunted Ruins - Rain",
+          "title": "Haunted Ruins - Rain",
+          "full_browser": false,
+          "dark": {
+            "groups": [
+              {
+                "layers": [
+                  {
+                    "resource": "scenes/haunted-ruins-rain/index.html",
+                    "type": "live"
+                  }
+                ]
+              }
+            ],
+            "preview": {
+              "176x124": "scenes/haunted-ruins-rain/preview.png"
+            },
+            "text_color": "#ffffff",
+            "text_shadow": "#000000"
+          }
+        },
+        {
+          "id": "mirror-pond",
+          "name": "Mirror Pond - Clear",
+          "title": "Mirror Pond - Clear",
+          "full_browser": false,
+          "dark": {
+            "groups": [
+              {
+                "layers": [
+                  {
+                    "resource": "scenes/mirror-pond-clear/index.html",
                     "type": "live"
                   }
                 ]
@@ -305,6 +512,29 @@
             ],
             "preview": {
               "176x124": "scenes/mirror-pond-clear/preview.png"
+            },
+            "text_color": "#ffffff",
+            "text_shadow": "#000000"
+          }
+        },
+        {
+          "id": "mirror-pond-rain",
+          "name": "Mirror Pond - Rain",
+          "title": "Mirror Pond - Rain",
+          "full_browser": false,
+          "dark": {
+            "groups": [
+              {
+                "layers": [
+                  {
+                    "resource": "scenes/mirror-pond-rain/index.html",
+                    "type": "live"
+                  }
+                ]
+              }
+            ],
+            "preview": {
+              "176x124": "scenes/mirror-pond-rain/preview.png"
             },
             "text_color": "#ffffff",
             "text_shadow": "#000000"
@@ -320,7 +550,7 @@
               {
                 "layers": [
                   {
-                    "resource": "scenes/winter-manor/index.html",
+                    "resource": "scenes/winter-manor-clear/index.html",
                     "type": "live"
                   }
                 ]
