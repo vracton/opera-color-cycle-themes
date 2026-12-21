@@ -6,6 +6,10 @@ html, body {
     background: #000;
 }
 
+html {
+    color: env(-opera-background-color, rgb(18, 27, 33));
+}
+
 canvas {
     display: block;
     width: 100%;

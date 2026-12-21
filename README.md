@@ -9,10 +9,18 @@ The scene assets have already been generated in the local checkout.
 1. Open `opera://extensions` and enable Developer mode.
 2. Click **Load unpacked** and select this repository's `theme` folder.
 3. Open `opera://themes` and select **Living Worlds**.
-4. Choose a scene under **Wallpaper**. Select **Set Theme**.
+4. Choose a scene under **Wallpaper** and use the **Color** slider to select its weather. Select **Set Theme**.
 5. Open a new tab to see the wallpaper on Opera's native Speed Dial.
 
-For an existing installation, load the unpacked folder again to update to version 0.3.0, then reselect Living Worlds. Return to the theme editor to switch scenes. The theme provides a dark browser theme.
+For an existing installation, load the unpacked folder again to update to version 0.4.0, then reselect Living Worlds. Return to the theme editor to switch scenes and weather. The theme provides a dark browser theme.
+
+## Weather selection
+
+The native **Color** slider selects the weather within the chosen wallpaper. Two variants split at 50%, and three variants split at one-third and two-thirds. Opera One 142 moves this slider in 3% steps, so the first available ticks after the boundaries are 51%, 36% and 69%. The slider also changes the browser background shade, from 10% to 30% lightness. The accent stays constant.
+
+Jungle Waterfall progresses from Clear to Cloudy to Rain, and Haunted Ruins from Early October Clear to Late October Clear to Rain. A wallpaper with one variant uses the same scene throughout the slider.
+
+The wallpaper reads Opera's background-color CSS environment variable and decodes the slider position. Selection works in the native preview and uses the browser's saved theme configuration. No separate extension is required.
 
 ## Build from a fresh checkout
 
@@ -30,7 +38,7 @@ The importer reads the original [Living Worlds demo](https://www.effectgames.com
 - JavaScript calculates the original 256-color palette once per frame, using the local clock and a monotonic animation timer. Lighting interpolation is cached per second, and the original double-precision cycling math is preserved.
 - WebGPU uploads the indexed source image once and a 1 KiB palette texture per frame. The full-screen shader uses two direct texel loads per output pixel and integer cover scaling with centered cropping.
 - The live canvas sizes its backing texture to the physical size of the wallpaper, avoiding the resolution cap of Opera's native shader layer. It targets up to 120 FPS on AC power and 30 FPS on battery.
-- Opera throttled background rendering in the isolated browser test, but the native Animated toggle did not suspend the live canvas. Explicit focus-loss suspension has not been implemented.
+- Opera throttles background rendering. Weather is checked at most eight times per second in visible scenes with multiple variants. The theme preview can update the selected variant while animation frames are suspended.
 
 ## Verification
 
@@ -42,4 +50,4 @@ node tests/verify_frame_rate.mjs
 node tests/verify_controls.mjs
 ```
 
-The tests compare the GPU's output against the original palette calculations at multiple times of day and cycle phases, and verify exact center cropping at 1280 Ã— 720, 2880 Ã— 1500 and 2849 Ã— 1507. The native gallery and rendering were checked in Opera One 142.0.6098.45 using temporary profiles, including an exact 5x physical pixel grid at 200% device scaling. Synthetic Chromium device-scale emulation reported CSS-sized backing pixels and can produce blur. Native Opera's 200% scaling test did not exhibit that issue.
+The tests compare 220 GPU frames from all 22 variants against the original palette calculations, and verify exact center cropping at 1280 Ã— 720, 2880 Ã— 1500 and 2849 Ã— 1507. The native gallery and rendering were checked in Opera One 142.0.6098.45 using temporary profiles, including an exact 5x physical pixel grid at 200% device scaling. Synthetic Chromium device-scale emulation reported CSS-sized backing pixels and can produce blur. Native Opera's 200% scaling test did not exhibit that issue.

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Living Worlds",
-  "version": "0.3.0",
-  "description": "Time-synchronized pixel-art worlds for Opera One.",
+  "version": "0.4.0",
+  "description": "Time-synchronized pixel-art worlds for Opera One. Use the Color slider to choose weather: clear on the left, alternate weather toward the right.",
   "author": "Living Worlds theme project",
   "icons": {
     "218": "icon.png"
@@ -359,11 +359,18 @@
           }
         ]
       },
-      "saturation_settable": false,
+      "saturation_settable": true,
       "transparent_ui": false,
       "wallpaper": {
         "animated": false,
         "type": "live"
+      },
+      "saturation_range": {
+        "dark": {
+          "h": 0,
+          "s": 0,
+          "l": 20
+        }
       }
     }
   }
