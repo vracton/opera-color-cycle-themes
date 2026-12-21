@@ -1,7 +1,6 @@
 import { PaletteAnimator } from "./palette.js";
 import { createRenderer } from "./renderer.js";
-
-const FRAME_INTERVAL = 1000 / 30;
+import { FrameRate, watchPower } from "./frame-rate.js";
 
 async function load(url) {
     const response = await fetch(url);
@@ -50,12 +49,12 @@ async function start() {
     observer.observe(canvas, { box: "device-pixel-content-box" });
 
     const startTime = performance.now();
-    let lastFrame = -Infinity;
+    const frameRate = new FrameRate();
+    watchPower(frameRate);
 
     function frame(now) {
         requestAnimationFrame(frame);
-        if (!initialized || now - lastFrame < FRAME_INTERVAL) return;
-        lastFrame = now;
+        if (!initialized || !frameRate.shouldRender(now)) return;
         const date = new Date();
         const second = date.getHours() * 3600 + date.getMinutes() * 60 + date.getSeconds();
         const palette = animator.frame(second, Math.max(0, Math.floor(now - startTime)));
