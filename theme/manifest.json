@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Living Worlds",
   "version": "0.5.0",
-  "description": "Time-synchronized pixel-art worlds for Opera One. Use the Color slider to move the crop along the longer cropped axis.",
+  "description": "Color cycle 8bit art inspired by Mark Ferrari. Use the slider to move along the crop axis.",
   "author": "Living Worlds theme project",
   "icons": {
     "218": "icon.png"
