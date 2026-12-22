@@ -22,6 +22,11 @@ struct DateTimeUniforms {
 @group(3) @binding(0) var<uniform> clock: DateTimeUniforms;
 
 const RATES = array<i32, 10>(0, 4914, 3762, -4914, 3147, 1995, -1842, 1842, 1074, 1689);
+// Offsets into the packed binary64 rounding table, in RGB texels.
+const ROUNDING_STEPS = array<u32, 10>(1u, 200u, 1400u, 200u, 2800u, 80u, 1400u, 1400u, 1400u, 2800u);
+const ROUNDING_OFFSETS = array<u32, 10>(0u, 0u, 18000u, 0u, 20572u, 21858u, 66858u, 66858u, 69430u, 72002u);
+const ROUNDING_ROW: u32 = 290u;
+const ROUNDING_LIMIT_MS: u32 = 86400000u;
 const DAY: u32 = 86400u;
 const SLOT_SECONDS: u32 = 300u;
 const TIMELINE_ROW: i32 = 288;
@@ -46,13 +51,26 @@ fn time_of_day_color(index: u32, before: u32, after: u32, elapsed: u32, duration
     return (a * (duration - elapsed) + b * elapsed) / duration;
 }
 
-fn cycle_phase(millis: u32, rate: u32, size: u32) -> u32 {
+fn cycle_phase(millis: u32, rate: u32, size: u32, rateCode: u32) -> u32 {
     // Original cycle speed: rate / 280 palette positions per second.
     // Compute in hundredths, splitting the time to avoid overflow on long sessions.
     let period = size * 100u;
     let whole = (millis / 2800u) * (rate % period);
-    let fraction = ((millis % 2800u) * rate) / 2800u;
-    return (whole + fraction) % period;
+    let numerator = (millis % 2800u) * rate;
+    let fraction = numerator / 2800u;
+    var phase = (whole + fraction) % period;
+    // Preserve the demo's double-precision rounding at exact phase boundaries.
+    // This path is skipped for ordinary animation ticks.
+    if (numerator % 2800u == 0u && millis < ROUNDING_LIMIT_MS) {
+        let tick = millis / ROUNDING_STEPS[rateCode];
+        let address = ROUNDING_OFFSETS[rateCode] + tick / 24u;
+        let data = atlas_rgb(address % 1024u, ROUNDING_ROW + address / 1024u);
+        let mask = data.r | (data.g << 8u) | (data.b << 16u);
+        if ((mask & (1u << (tick % 24u))) != 0u) {
+            phase = (phase + period - 1u) % period;
+        }
+    }
+    return phase;
 }
 
 @fragment
@@ -82,9 +100,10 @@ fn main(@builtin(position) position: vec4<f32>) -> @location(0) vec4<f32> {
     // Active ranges are disjoint for both MVP scenes. Each pixel carries its
     // range metadata, so no per-pixel search over the cycle list is necessary.
     let low = pixelData.g;
-    let rate = RATES[pixelData.b >> 4u];
-    let millis = u32(floor(uniforms.time * 1000.0));
-    let phase = cycle_phase(millis, u32(abs(rate)), size);
+    let rateCode = pixelData.b >> 4u;
+    let rate = RATES[rateCode];
+    let millis = u32(round(uniforms.time * 1000.0));
+    let phase = cycle_phase(millis, u32(abs(rate)), size, rateCode);
     let shift = phase / 100u;
     let relative = index - low;
     let backwards = rate < 0;

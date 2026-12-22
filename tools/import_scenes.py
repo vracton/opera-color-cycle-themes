@@ -26,6 +26,8 @@ SLOTS = 86400 // TICK
 ATLAS_WIDTH = 1024
 TIMELINE_ROW = SLOTS
 BLEND_ROW = SLOTS + 1
+ROUNDING_ROW = SLOTS + 2
+ROUNDING_LIMIT_MS = 86_400_000
 SIZE = (640, 480)
 
 
@@ -105,9 +107,33 @@ def base_palette(scene, second):
     ]
 
 
-def make_palette_texture(scene):
+def make_rounding_texture():
+    # The original uses binary64 division and multiplication before flooring.
+    # At mathematically integral phase boundaries, rounding can put the result
+    # one hundredth below the exact rational. Pack those exceptional ticks into
+    # a compact lookup, shared by all scenes and both directions of a rate.
+    data = bytearray()
+    for rate in dict.fromkeys(abs(rate) for rate in RATES if rate):
+        step = 2800 // math.gcd(rate, 2800)
+        count = (ROUNDING_LIMIT_MS + step - 1) // step
+        packed = bytearray(((count + 23) // 24) * 3)
+        divisor = 1000 / (rate / 280)
+        for tick in range(count):
+            millis = tick * step
+            reference = math.floor(millis / divisor * 100)
+            exact = millis * rate // 2800
+            if reference == exact - 1:
+                packed[tick // 8] |= 1 << (tick % 8)
+        data.extend(packed)
+    row_bytes = ATLAS_WIDTH * 3
+    height = (len(data) + row_bytes - 1) // row_bytes
+    data.extend(b"\x00" * (height * row_bytes - len(data)))
+    return Image.frombytes("RGB", (ATLAS_WIDTH, height), bytes(data))
+
+
+def make_palette_texture(scene, rounding):
     keys = palette_keys(scene)
-    atlas = Image.new("RGB", (ATLAS_WIDTH, BLEND_ROW + 1))
+    atlas = Image.new("RGB", (ATLAS_WIDTH, ROUNDING_ROW + rounding.height))
     for second, name in keys:
         row = Image.new("RGB", (256, 1))
         row.putdata([tuple(color) for color in scene["palettes"][name]["colors"]])
@@ -128,6 +154,7 @@ def make_palette_texture(scene):
         amount = phase / 100
         frame = math.floor((amount - math.floor(amount)) * 100)
         atlas.putpixel((phase, BLEND_ROW), (frame, 0, 0))
+    atlas.paste(rounding, (0, ROUNDING_ROW))
     return atlas
 
 
@@ -155,13 +182,14 @@ def make_theme_assets():
 
 
 def main():
+    rounding = make_rounding_texture()
     for slug, filename in SCENES.items():
         print(f"Importing {slug}...")
         scene = fetch_scene(filename)
         folder = THEME / "scenes" / slug
         folder.mkdir(parents=True, exist_ok=True)
         make_index_texture(scene).save(folder / "indices.png", optimize=True)
-        make_palette_texture(scene).save(folder / "palette.png", optimize=True)
+        make_palette_texture(scene, rounding).save(folder / "palette.png", optimize=True)
         make_preview(scene).save(folder / "preview.png", optimize=True)
     make_theme_assets()
     print("Local theme textures are ready.")

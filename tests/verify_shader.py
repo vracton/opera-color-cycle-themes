@@ -13,7 +13,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from import_scenes import SCENES, SIZE, THEME, fetch_scene, palette_keys, palette_interval
 
-CASES = [(0, 0), (25001, 413), (27000, 1234), (43200, 17205), (64001, 56000), (86399, 1234567)]
+CASES = [
+    (0, 0), (25001, 413), (27000, 1234), (43200, 17205), (64001, 56000),
+    (86399, 1234567), (43200, 80), (25001, 31000), (27000, 53200),
+]
 
 
 def fade(a, b, elapsed, duration):
