@@ -2,7 +2,7 @@
 
 Mark Ferrari's Living Worlds as an animated, time-synchronized theme for Opera One. Choose from 22 scene and weather variations with crisp integer-scaled pixel art, a full-browser wallpaper, and a subtle dithered vignette.
 
-![Jungle Waterfall during the day, with an animated full-browser theme mockup](docs/images/jungle-waterfall.gif)
+![Jungle Waterfall in Opera One during the day](docs/images/jungle-waterfall.gif)
 
 ## Install
 
@@ -26,7 +26,9 @@ Mark Ferrari's Living Worlds as an animated, time-synchronized theme for Opera O
 
 To update an existing installation, load the unpacked theme folder again and reselect Living Worlds.
 
-![Winter Forest at dusk, shown in a full-browser theme mockup](docs/images/winter-forest.png)
+![Winter Forest in Opera One at dusk](docs/images/winter-forest.gif)
+
+Both previews were recorded in Opera One with sample tabs and fixed times of day.
 
 ## Credits
 
