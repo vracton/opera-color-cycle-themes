@@ -62,7 +62,7 @@ fn main(@builtin(position) position: vec4<f32>) -> @location(0) vec4<f32> {
     let scale = max(1.0, ceil(max(viewport.x / sourceSize.x, viewport.y / sourceSize.y)));
     let origin = floor((viewport - sourceSize * scale) * 0.5);
     let pixel = vec2<i32>(floor((position.xy - origin) / scale));
-    let meta = bytes(textureLoad(indices, pixel, 0));
+    let pixelData = bytes(textureLoad(indices, pixel, 0));
 
     let seconds = u32(floor(clock.seconds)) % DAY;
     let timeline = bytes(textureLoad(atlas, vec2<i32>(i32(seconds / SLOT_SECONDS), TIMELINE_ROW), 0));
@@ -72,8 +72,8 @@ fn main(@builtin(position) position: vec4<f32>) -> @location(0) vec4<f32> {
     let duration = (after * SLOT_SECONDS + DAY - before * SLOT_SECONDS) % DAY;
     let elapsed = (seconds + DAY - before * SLOT_SECONDS) % DAY;
 
-    let index = meta.r;
-    let size = meta.b & 15u;
+    let index = pixelData.r;
+    let size = pixelData.b & 15u;
     if (size == 0u) {
         let color = time_of_day_color(index, before, after, elapsed, duration);
         return vec4<f32>(vec3<f32>(color) / 255.0, 1.0);
@@ -81,8 +81,8 @@ fn main(@builtin(position) position: vec4<f32>) -> @location(0) vec4<f32> {
 
     // Active ranges are disjoint for both MVP scenes. Each pixel carries its
     // range metadata, so no per-pixel search over the cycle list is necessary.
-    let low = meta.g;
-    let rate = RATES[meta.b >> 4u];
+    let low = pixelData.g;
+    let rate = RATES[pixelData.b >> 4u];
     let millis = u32(floor(uniforms.time * 1000.0));
     let phase = cycle_phase(millis, u32(abs(rate)), size);
     let shift = phase / 100u;
@@ -99,4 +99,3 @@ fn main(@builtin(position) position: vec4<f32>) -> @location(0) vec4<f32> {
     let color = (a * (100u - frame) + b * frame) / 100u;
     return vec4<f32>(vec3<f32>(color) / 255.0, 1.0);
 }
-
