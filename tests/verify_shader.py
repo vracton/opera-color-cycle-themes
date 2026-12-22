@@ -7,6 +7,7 @@ import math
 import sys
 from pathlib import Path
 
+from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -122,6 +123,12 @@ async ({vertex, fragment, images, cases, width, height}) => {
 """
 
 
+def expected_frame(scene, case):
+    palette = demo_colors(scene, *case)
+    reference = [bytes((*color, 255)) for color in palette]
+    return b"".join(reference[i] for i in scene["base"]["pixels"])
+
+
 def main():
     vertex = (THEME / "shaders/vertex.wgsl").read_text()
     fragment = (THEME / "shaders/fragment.wgsl").read_text()
@@ -138,15 +145,20 @@ def main():
                 actual = page.evaluate(GPU_RENDER, dict(vertex=vertex, fragment=fragment, images=images,
                     cases=CASES, width=SIZE[0], height=SIZE[1]))
                 for case, result in zip(CASES, actual):
-                    palette = demo_colors(scene, *case)
-                    reference = [bytes((*color, 255)) for color in palette]
-                    expected = b"".join(reference[i] for i in pixels)
+                    expected = expected_frame(scene, case)
                     rendered = base64.b64decode(result)
                     if rendered != expected:
                         differences = [(i, pixels[i], tuple(expected[i*4:i*4+4]), tuple(rendered[i*4:i*4+4]))
                             for i in range(len(pixels)) if expected[i*4:i*4+4] != rendered[i*4:i*4+4]]
                         raise AssertionError(f"{slug} {case}: {len(differences)} mismatched pixels, examples {differences[:5]}")
                     print(f"{slug} {case}: exact match ({len(pixels):,} pixels)")
+                case = (43200, 1234)
+                actual = page.evaluate(GPU_RENDER, dict(vertex=vertex, fragment=fragment, images=images,
+                    cases=[case], width=1280, height=720))
+                native = Image.frombytes("RGBA", SIZE, expected_frame(scene, case))
+                cropped = native.resize((1280, 960), Image.Resampling.NEAREST).crop((0, 120, 1280, 840))
+                assert base64.b64decode(actual[0]) == cropped.tobytes(), f"{slug}: integer crop mismatch"
+                print(f"{slug} 1280x720: exact 2x scale and center crop")
         finally:
             browser.close()
 
