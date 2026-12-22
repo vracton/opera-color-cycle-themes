@@ -1,0 +1,8 @@
+/.cache/
+/theme/scenes/**/indices.png
+/theme/scenes/**/palette.png
+/theme/scenes/**/preview.png
+/theme/icon.png
+/theme/color-picker/
+__pycache__/
+
