@@ -1,0 +1,11 @@
+{
+  "shaders": {
+    "fragment": "shaders/fragment.wgsl",
+    "vertex": "shaders/vertex.wgsl"
+  },
+  "textures": [
+    "scenes/winter-forest-snow/indices.png",
+    "scenes/winter-forest-snow/palette.png"
+  ],
+  "needsDateTimeData": true
+}

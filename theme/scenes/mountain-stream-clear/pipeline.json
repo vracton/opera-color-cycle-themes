@@ -1,0 +1,11 @@
+{
+  "shaders": {
+    "fragment": "shaders/fragment.wgsl",
+    "vertex": "shaders/vertex.wgsl"
+  },
+  "textures": [
+    "scenes/mountain-stream-clear/indices.png",
+    "scenes/mountain-stream-clear/palette.png"
+  ],
+  "needsDateTimeData": true
+}

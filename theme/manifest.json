@@ -1,0 +1,140 @@
+{
+  "manifest_version": 3,
+  "name": "Living Worlds",
+  "version": "0.1.0",
+  "description": "Time-synchronized pixel-art worlds for Opera One.",
+  "author": "Living Worlds theme project",
+  "icons": {
+    "218": "icon.png"
+  },
+  "mod": {
+    "schema_version": 2,
+    "settings": [
+      {
+        "id": "color_picker_x_axis",
+        "label": "x_axis",
+        "min": 0,
+        "max": 1,
+        "min_label": "",
+        "max_label": "",
+        "min_max_labels_translated": false,
+        "name": "color-picker-x-axis",
+        "step": 0.1,
+        "type": "range",
+        "value": 0.5
+      },
+      {
+        "id": "color_picker_y_axis",
+        "label": "y_axis",
+        "min": 0,
+        "max": 1,
+        "min_label": "",
+        "max_label": "",
+        "min_max_labels_translated": false,
+        "name": "color-picker-y-axis",
+        "step": 0.1,
+        "type": "range",
+        "value": 0.5
+      }
+    ],
+    "payload": {
+      "theme": [
+        {
+          "id": "vibe",
+          "name": "default",
+          "dark": {
+            "accent": {
+              "h": 185,
+              "l": 49,
+              "s": 22
+            },
+            "background": {
+              "h": 204,
+              "l": 10,
+              "s": 28
+            }
+          }
+        }
+      ],
+      "wallpaper": [
+        {
+          "id": "default",
+          "name": "Winter Forest - Snow",
+          "title": "Winter Forest - Snow",
+          "full_browser": false,
+          "dark": {
+            "groups": [
+              {
+                "layers": [
+                  {
+                    "resource": "scenes/winter-forest-snow/pipeline.json",
+                    "type": "shader"
+                  }
+                ]
+              }
+            ],
+            "preview": {
+              "176x124": "scenes/winter-forest-snow/preview.png"
+            },
+            "text_color": "#ffffff",
+            "text_shadow": "#000000"
+          }
+        },
+        {
+          "id": "mountain-stream-clear",
+          "name": "Mountain Stream - Clear",
+          "title": "Mountain Stream - Clear",
+          "full_browser": false,
+          "dark": {
+            "groups": [
+              {
+                "layers": [
+                  {
+                    "resource": "scenes/mountain-stream-clear/pipeline.json",
+                    "type": "shader"
+                  }
+                ]
+              }
+            ],
+            "preview": {
+              "176x124": "scenes/mountain-stream-clear/preview.png"
+            },
+            "text_color": "#ffffff",
+            "text_shadow": "#000000"
+          }
+        }
+      ]
+    },
+    "vibe": {
+      "preview": "scenes/winter-forest-snow/preview.png",
+      "color-picker-palettes": {
+        "dark": {
+          "accent": "color-picker/accent.png",
+          "background": "color-picker/background.png"
+        }
+      },
+      "color-sets": {
+        "dark": [
+          {
+            "accent": {
+              "h": 185,
+              "l": 49,
+              "s": 22
+            },
+            "background": {
+              "h": 204,
+              "l": 10,
+              "s": 28
+            }
+          }
+        ]
+      },
+      "saturation_settable": false,
+      "transparent_ui": false,
+      "wallpaper": {
+        "animated": true,
+        "type": "shader"
+      }
+    }
+  }
+}
